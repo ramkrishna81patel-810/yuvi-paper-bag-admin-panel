@@ -20,18 +20,25 @@ import {
   ShoppingBagOutlined,
 } from "@mui/icons-material";
 
-import { Link } from "react-router-dom";
+import Person2Icon from '@mui/icons-material/Person2';
+
+import { Link, useNavigate } from "react-router-dom";
 import './auth.css'
+import { useDispatch, useSelector } from "react-redux";
+import { signupUser } from "../redux/feature/GetSlice";
+import { showToast } from "../toastmessage/ToastMessage";
 
 const Signup = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] =
     useState(false);
-
+  const dispatch = useDispatch()
+  const adminData = useSelector((state) => state)
+  const navigate = useNavigate()
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    phone: "",
+    number: "",
     password: "",
     confirmPassword: "",
   });
@@ -47,56 +54,20 @@ const Signup = () => {
     setError("");
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    try {
+      const result = await dispatch(signupUser(formData));
+      if (result.payload.status === 201) {
+        showToast(result);
+        navigate("/");
+      }
 
-    const {
-      name,
-      email,
-      phone,
-      password,
-      confirmPassword,
-    } = formData;
-
-    if (
-      !name ||
-      !email ||
-      !phone ||
-      !password ||
-      !confirmPassword
-    ) {
-      setError("Please fill in all required fields.");
-      return;
+    } catch (error) {
+      showToast(error);
     }
 
-    if (!/\S+@\S+\.\S+/.test(email)) {
-      setError("Please enter a valid email address.");
-      return;
-    }
 
-    if (!/^\d{10}$/.test(phone)) {
-      setError("Please enter a valid 10-digit mobile number.");
-      return;
-    }
-
-    if (password.length < 6) {
-      setError("Password must be at least 6 characters.");
-      return;
-    }
-
-    if (password !== confirmPassword) {
-      setError("Passwords do not match.");
-      return;
-    }
-
-    console.log("Signup Data:", {
-      name,
-      email,
-      phone,
-      password,
-    });
-
-    alert("Signup form validated successfully!");
   };
 
   return (
@@ -105,39 +76,13 @@ const Signup = () => {
 
         {/* Left Image Section */}
         <Box className="auth-image-section">
-          <Box className="auth-image-overlay">
+          <img
+            src="/assest/images/Login-Paper-bag.jpg"
+            alt="Yuvi Paper Bag Banner"
+            className="auth-banner-image"
+          />
 
-            <Box className="auth-logo">
-              <ShoppingBagOutlined />
 
-              <Typography variant="h5">
-                YUVI PAPER BAG
-              </Typography>
-            </Box>
-
-            <Box className="auth-image-content">
-              <Typography variant="h3">
-                Create Your
-                <br />
-                Business Account.
-              </Typography>
-
-              <Typography>
-                Join Yuvi Paper Bag and manage your
-                products, quotations and business
-                inquiries from one place.
-              </Typography>
-
-              <Box className="auth-image-tagline">
-                PACK <span>•</span> PRINT <span>•</span> PROMOTE
-              </Box>
-            </Box>
-
-            <Typography className="auth-image-copyright">
-              © 2026 Yuvi Paper Bag. All rights reserved.
-            </Typography>
-
-          </Box>
         </Box>
 
         {/* Right Signup Section */}
@@ -185,12 +130,14 @@ const Signup = () => {
                   placeholder="Enter your full name"
                   value={formData.name}
                   onChange={handleChange}
-                  InputProps={{
-                    startAdornment: (
-                      <InputAdornment position="start">
-                        {/* <PersonOutline /> */}
-                      </InputAdornment>
-                    ),
+                  slotProps={{
+                    input: {
+                      startAdornment: (
+                        <InputAdornment position="start">
+                          <Person2Icon sx={{ color: "#777", fontSize: 22 }} />
+                        </InputAdornment>
+                      ),
+                    },
                   }}
                 />
               </Box>
@@ -208,12 +155,14 @@ const Signup = () => {
                   placeholder="Enter your email"
                   value={formData.email}
                   onChange={handleChange}
-                  InputProps={{
-                    startAdornment: (
-                      <InputAdornment position="start">
-                        <EmailOutlined />
-                      </InputAdornment>
-                    ),
+                  slotProps={{
+                    input: {
+                      startAdornment: (
+                        <InputAdornment position="start">
+                          <EmailOutlined />
+                        </InputAdornment>
+                      ),
+                    },
                   }}
                 />
               </Box>
@@ -226,20 +175,26 @@ const Signup = () => {
 
                 <TextField
                   fullWidth
-                  name="phone"
+                  name="number"
                   type="tel"
                   placeholder="Enter 10 digit mobile number"
-                  value={formData.phone}
+                  value={formData.number}
                   onChange={handleChange}
                   inputProps={{
                     maxLength: 10,
                   }}
-                  InputProps={{
-                    startAdornment: (
-                      <InputAdornment position="start">
-                        <PhoneOutlined />
-                      </InputAdornment>
-                    ),
+                  slotProps={{
+                    htmlInput: {
+                      maxLength: 10,
+                      inputMode: "numeric",
+                    },
+                    input: {
+                      startAdornment: (
+                        <InputAdornment position="start">
+                          <PhoneOutlined />
+                        </InputAdornment>
+                      ),
+                    },
                   }}
                 />
               </Box>
@@ -257,29 +212,24 @@ const Signup = () => {
                   placeholder="Create password"
                   value={formData.password}
                   onChange={handleChange}
-                  InputProps={{
-                    startAdornment: (
-                      <InputAdornment position="start">
-                        <LockOutlined />
-                      </InputAdornment>
-                    ),
-
-                    endAdornment: (
-                      <InputAdornment position="end">
-                        <IconButton
-                          onClick={() =>
-                            setShowPassword(!showPassword)
-                          }
-                          edge="end"
-                        >
-                          {showPassword ? (
-                            <VisibilityOff />
-                          ) : (
-                            <Visibility />
-                          )}
-                        </IconButton>
-                      </InputAdornment>
-                    ),
+                  slotProps={{
+                    input: {
+                      startAdornment: (
+                        <InputAdornment position="start">
+                          <LockOutlined />
+                        </InputAdornment>
+                      ),
+                      endAdornment: (
+                        <InputAdornment position="end">
+                          <IconButton
+                            onClick={() => setShowPassword(!showPassword)}
+                            edge="end"
+                          >
+                            {showPassword ? <VisibilityOff /> : <Visibility />}
+                          </IconButton>
+                        </InputAdornment>
+                      ),
+                    },
                   }}
                 />
               </Box>
@@ -299,31 +249,26 @@ const Signup = () => {
                   placeholder="Confirm your password"
                   value={formData.confirmPassword}
                   onChange={handleChange}
-                  InputProps={{
-                    startAdornment: (
-                      <InputAdornment position="start">
-                        <LockOutlined />
-                      </InputAdornment>
-                    ),
-
-                    endAdornment: (
-                      <InputAdornment position="end">
-                        <IconButton
-                          onClick={() =>
-                            setShowConfirmPassword(
-                              !showConfirmPassword
-                            )
-                          }
-                          edge="end"
-                        >
-                          {showConfirmPassword ? (
-                            <VisibilityOff />
-                          ) : (
-                            <Visibility />
-                          )}
-                        </IconButton>
-                      </InputAdornment>
-                    ),
+                  slotProps={{
+                    input: {
+                      startAdornment: (
+                        <InputAdornment position="start">
+                          <LockOutlined />
+                        </InputAdornment>
+                      ),
+                      endAdornment: (
+                        <InputAdornment position="end">
+                          <IconButton
+                            onClick={() =>
+                              setShowConfirmPassword(!showConfirmPassword)
+                            }
+                            edge="end"
+                          >
+                            {showConfirmPassword ? <VisibilityOff /> : <Visibility />}
+                          </IconButton>
+                        </InputAdornment>
+                      ),
+                    },
                   }}
                 />
               </Box>
@@ -341,7 +286,7 @@ const Signup = () => {
 
             <Typography className="auth-switch">
               Already have an account?
-              <Link to="/login" className="auth-link">
+              <Link to="/" className="auth-link">
                 Login
               </Link>
             </Typography>

@@ -10,6 +10,7 @@ import WebsiteContent from "../pages/WebsiteContent/WebsiteContent";
 import Settings from "../pages/Settings/Settings";
 import Login from "../auth/Login";
 import Signup from "../auth/Signup";
+import ProductList from "../pages/Products/ProductList";
 
 const AppRoutes = () => {
     return (
@@ -35,6 +36,7 @@ const AppRoutes = () => {
                     <Route path="customers" element={<Customers />} />
                     <Route path="website-content" element={<WebsiteContent />} />
                     <Route path="settings" element={<Settings />} />
+                    <Route path="productsList" element={<ProductList />} />
 
                 </Route>
 

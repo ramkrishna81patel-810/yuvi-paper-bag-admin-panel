@@ -1,12 +1,12 @@
-import React, { useState } from "react";
+
+import React, { useEffect, useState } from "react";
+
 import {
   Add,
-  Search,
-  Edit,
-  Delete,
-  Inventory2,
   Close,
+  Inventory2,
 } from "@mui/icons-material";
+
 import {
   Dialog,
   DialogTitle,
@@ -14,188 +14,266 @@ import {
   DialogActions,
   TextField,
   Button,
+  MenuItem,
 } from "@mui/material";
-import "./Products.css";
 
-const initialProducts = [
-  { id: 1, name: "Kraft Paper Bag", category: "Kraft Bags", size: "Medium", price: "₹5", status: "Active" },
-  { id: 2, name: "Shopping Paper Bag", category: "Shopping Bags", size: "Large", price: "₹8", status: "Active" },
-  { id: 3, name: "Flat Handle Paper Bag", category: "Handle Bags", size: "Small", price: "₹4", status: "Active" },
-  { id: 4, name: "Twisted Handle Bag", category: "Handle Bags", size: "Medium", price: "₹7", status: "Inactive" },
-];
+
+import { toast } from "react-toastify";
+
+import "./Products.css";
+import { useDispatch } from "react-redux";
+import { addProduct } from "../../redux/feature/GetSlice";
+import ProductList from "./ProductList";
+
+const initialForm = {
+  name: "",
+  category: "",
+  size: "",
+  price: "",
+  isActive: true,
+};
 
 const Products = () => {
-  const [products, setProducts] = useState(initialProducts);
+  const dispatch = useDispatch();
+  const [products, setProducts] = useState([]);
   const [search, setSearch] = useState("");
+
   const [open, setOpen] = useState(false);
-  const [editId, setEditId] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
-  const [form, setForm] = useState({
-    name: "",
-    category: "",
-    size: "",
-    price: "",
-    status: "Active",
-  });
+  const [form, setForm] = useState(initialForm);
+  const [image, setImage] = useState(null);
+  const [preview, setPreview] = useState("");
 
+
+
+  // Form Change
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+
+    setForm((prev) => ({
+      ...prev,
+      [name]: name === "isActive" ? value === "true" : value,
+    }));
   };
 
-  const handleSubmit = () => {
-    if (!form.name.trim()) return;
+  // Image Change
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
 
-    if (editId) {
-      setProducts(products.map((p) =>
-        p.id === editId ? { ...form, id: editId } : p
-      ));
-    } else {
-      setProducts([...products, { ...form, id: Date.now() }]);
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      toast.warning("Please select a valid image");
+      return;
     }
 
-    handleClose();
+    if (file.size > 5 * 1024 * 1024) {
+      toast.warning("Image size must be less than 5MB");
+      return;
+    }
+
+    setImage(file);
+    setPreview(URL.createObjectURL(file));
   };
 
-  const handleEdit = (product) => {
-    setEditId(product.id);
-    setForm({
-      name: product.name,
-      category: product.category,
-      size: product.size,
-      price: product.price,
-      status: product.status,
-    });
-    setOpen(true);
-  };
+  // Add Product
+  const handleSubmit = async () => {
+    try {
+      const formData = new FormData();
 
-  const handleDelete = (id) => {
-    if (window.confirm("Are you sure you want to delete this product?")) {
-      setProducts(products.filter((p) => p.id !== id));
+      formData.append("Productname", form.Productname);
+      formData.append("category", form.category);
+      formData.append("size", form.size);
+      formData.append("price", form.price);
+      formData.append("isActive", form.isActive);
+
+
+      if (image instanceof File) {
+        console.log(image, 'imageimageimage')
+        formData.append("image", image);
+      }
+
+
+      // Check FormData
+      for (const [key, value] of formData.entries()) {
+        console.log(key, value);
+      }
+
+      const response = await dispatch(addProduct(formData)).unwrap();
+
+      toast.success(response.message || "Product added successfully");
+
+      handleClose();
+
+    } catch (error) {
+      toast.error(error || "Failed to add product");
     }
   };
 
+  // Close Dialog
   const handleClose = () => {
     setOpen(false);
-    setEditId(null);
-    setForm({ name: "", category: "", size: "", price: "", status: "Active" });
+    setForm(initialForm);
+    setImage(null);
+    setPreview("");
   };
-
-  const filteredProducts = products.filter((p) =>
-    p.name.toLowerCase().includes(search.toLowerCase())
-  );
 
   return (
     <div className="admin-page products-page">
 
+      {/* Page Heading */}
       <div className="page-heading">
+
         <div>
           <h1>Products</h1>
           <p>Manage your Yuvi Paper Bag products.</p>
         </div>
 
-        <button className="primary-btn" onClick={() => setOpen(true)}>
+        <button
+          className="primary-btn"
+          onClick={() => setOpen(true)}
+        >
           <Add /> Add Product
         </button>
+
       </div>
 
+      {/* Summary */}
       <div className="page-summary">
+
         <div className="summary-card">
+
           <Inventory2 />
+
           <div>
             <h2>{products.length}</h2>
             <p>Total Products</p>
           </div>
+
         </div>
+
       </div>
 
-      <div className="admin-table-panel">
-        <div className="table-toolbar">
-          <h3>All Products</h3>
-          <div className="admin-search">
-            <Search />
-            <input
-              placeholder="Search products..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-          </div>
-        </div>
+      {/* Product List */}
+      <ProductList
 
-        <div className="admin-table-responsive">
-          <table className="admin-data-table">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Product Name</th>
-                <th>Category</th>
-                <th>Size</th>
-                <th>Price</th>
-                <th>Status</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
+      />
 
-            <tbody>
-              {filteredProducts.map((product, index) => (
-                <tr key={product.id}>
-                  <td>{index + 1}</td>
-                  <td className="table-primary-text">{product.name}</td>
-                  <td>{product.category}</td>
-                  <td>{product.size}</td>
-                  <td>{product.price}</td>
-                  <td>
-                    <span className={`table-status ${product.status.toLowerCase()}`}>
-                      {product.status}
-                    </span>
-                  </td>
-                  <td>
-                    <div className="table-actions">
-                      <button className="edit-action" onClick={() => handleEdit(product)}>
-                        <Edit />
-                      </button>
-                      <button className="delete-action" onClick={() => handleDelete(product.id)}>
-                        <Delete />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
+      {/* Add Product Dialog */}
+      <Dialog
+        open={open}
+        onClose={handleClose}
+        fullWidth
+        maxWidth="sm"
+      >
 
-              {filteredProducts.length === 0 && (
-                <tr>
-                  <td colSpan="7" className="empty-row">No products found.</td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <Dialog open={open} onClose={handleClose} fullWidth maxWidth="sm">
         <DialogTitle>
-          {editId ? "Edit Product" : "Add New Product"}
-          <button className="dialog-close" onClick={handleClose}><Close /></button>
+          Add New Product
+
+          <button
+            className="dialog-close"
+            onClick={handleClose}
+          >
+            <Close />
+          </button>
         </DialogTitle>
 
         <DialogContent>
+
           <div className="product-form">
-            <TextField fullWidth label="Product Name" name="name" value={form.name} onChange={handleChange} />
-            <TextField fullWidth label="Category" name="category" value={form.category} onChange={handleChange} />
-            <TextField fullWidth label="Size" name="size" value={form.size} onChange={handleChange} />
-            <TextField fullWidth label="Price" name="price" value={form.price} onChange={handleChange} />
-            <TextField select fullWidth label="Status" name="status" value={form.status} onChange={handleChange} SelectProps={{ native: true }}>
-              <option value="Active">Active</option>
-              <option value="Inactive">Inactive</option>
+
+            <TextField
+              fullWidth
+              label="Product Name"
+              name="Productname"
+              value={form.Productname}
+              onChange={handleChange}
+            />
+
+            <TextField
+              fullWidth
+              label="Category"
+              name="category"
+              value={form.category}
+              onChange={handleChange}
+            />
+
+            <TextField
+              fullWidth
+              label="Size"
+              name="size"
+              value={form.size}
+              onChange={handleChange}
+            />
+
+            <TextField
+              fullWidth
+              label="Price"
+              name="price"
+              type="number"
+              value={form.price}
+              onChange={handleChange}
+            />
+
+            <TextField
+              select
+              fullWidth
+              label="Status"
+              name="isActive"
+              value={String(form.isActive)}
+              onChange={handleChange}
+            >
+              <MenuItem value="true">Active</MenuItem>
+              <MenuItem value="false">Inactive</MenuItem>
             </TextField>
+
+            {/* Product Image */}
+            <div className="product-image-upload">
+
+              <label>Product Image</label>
+
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleImageChange}
+              />
+
+              {preview && (
+                <div className="image-preview">
+                  <img
+                    src={preview}
+                    alt="Product Preview"
+                  />
+                </div>
+              )}
+
+            </div>
+
           </div>
+
         </DialogContent>
 
         <DialogActions>
-          <Button onClick={handleClose}>Cancel</Button>
-          <Button variant="contained" onClick={handleSubmit}>
-            {editId ? "Update Product" : "Save Product"}
+
+          <Button
+            onClick={handleClose}
+            disabled={submitting}
+          >
+            Cancel
           </Button>
+
+          <Button
+            variant="contained"
+            onClick={handleSubmit}
+            disabled={submitting}
+          >
+            {submitting ? "Saving..." : "Save Product"}
+          </Button>
+
         </DialogActions>
+
       </Dialog>
 
     </div>

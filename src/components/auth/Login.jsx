@@ -21,12 +21,16 @@ import {
     ShoppingBagOutlined,
 } from "@mui/icons-material";
 
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./auth.css";
+import { loginUser, signupUser } from "../redux/feature/GetSlice";
+import { useDispatch } from "react-redux";
+import { showToast } from "../toastmessage/ToastMessage";
 const Login = () => {
     const [showPassword, setShowPassword] = useState(false);
     const [rememberMe, setRememberMe] = useState(false);
-
+    const dispatch = useDispatch()
+    const navigate = useNavigate()
     const [formData, setFormData] = useState({
         email: "",
         password: "",
@@ -43,25 +47,20 @@ const Login = () => {
         setError("");
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
+        try {
+            const result = await dispatch(loginUser(formData));
+            console.log(result,'resultresultresult')
 
-        if (!formData.email || !formData.password) {
-            setError("Please fill in all required fields.");
-            return;
+            if (result.payload.status === 200) {
+                showToast(result);
+                navigate("/admin/dashboard");
+            }
+
+        } catch (error) {
+            showToast(error)
         }
-
-        if (!/\S+@\S+\.\S+/.test(formData.email)) {
-            setError("Please enter a valid email address.");
-            return;
-        }
-
-        console.log("Login Data:", {
-            ...formData,
-            rememberMe,
-        });
-
-        alert("Login form validated successfully!");
     };
 
     return (
@@ -71,12 +70,12 @@ const Login = () => {
                 {/* Left Image Section */}
                 <Box className="auth-image-section">
                     <img
-                         src="/assest/images/Login-Paper-bag.jpg"
+                        src="/assest/images/Login-Paper-bag.jpg"
                         alt="Yuvi Paper Bag Banner"
                         className="auth-banner-image"
                     />
 
-                   
+
                 </Box>
 
                 {/* Right Login Section */}
