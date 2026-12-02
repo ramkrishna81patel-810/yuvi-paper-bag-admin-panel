@@ -1,4 +1,4 @@
-import { addProduct, getProduct, loginUser, signupUser } from "./GetSlice";
+import { addProduct, getProduct, getProductById, loginUser, signupUser } from "./GetSlice";
 
 const { createSlice } = require("@reduxjs/toolkit");
 
@@ -8,6 +8,7 @@ const initialState = {
     isAuthenticated: false,
     loading: false,
     error: null,
+    singleProduct: null,
 };
 
 const authSlice = createSlice({
@@ -88,6 +89,10 @@ const authSlice = createSlice({
                 console.log(action.payload, 'action.payload');
                 state.loading = false;
                 state.products = action.payload;
+            })
+            .addCase(getProductById.fulfilled, (state, action) => {
+                state.loading = false;
+                state.singleProduct = action.payload;
             })
     },
 });

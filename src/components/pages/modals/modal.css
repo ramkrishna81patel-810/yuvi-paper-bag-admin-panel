@@ -1,0 +1,82 @@
+
+.delete-modal .MuiDialog-paper {
+    border-radius: 16px;
+    padding: 8px;
+}
+
+.delete-modal-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 19px !important;
+    font-weight: 700 !important;
+    color: #202938;
+}
+
+.delete-close-btn {
+    color: #64748b !important;
+}
+
+.delete-modal-content {
+    text-align: center;
+    padding: 20px 24px !important;
+}
+
+.delete-icon-wrapper {
+    width: 70px;
+    height: 70px;
+    background: #fff1f0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+}
+
+.delete-warning-icon {
+    font-size: 38px !important;
+    color: #e53935;
+}
+
+.delete-heading {
+    font-size: 19px !important;
+    font-weight: 700 !important;
+    color: #202938;
+    margin-bottom: 8px !important;
+}
+
+.delete-description {
+    font-size: 14px !important;
+    line-height: 1.7 !important;
+    color: #64748b;
+}
+
+.delete-description strong {
+    color: #202938;
+    font-weight: 700;
+}
+
+.delete-modal-actions {
+    justify-content: center !important;
+    gap: 10px;
+    padding: 12px 24px 20px !important;
+}
+
+.delete-cancel-btn {
+    min-width: 105px !important;
+    border-radius: 8px !important;
+    text-transform: none !important;
+    font-weight: 600 !important;
+}
+
+.delete-confirm-btn {
+    min-width: 110px !important;
+    border-radius: 8px !important;
+    text-transform: none !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}
+
+.delete-confirm-btn:hover {
+    background: #c62828 !important;
+}

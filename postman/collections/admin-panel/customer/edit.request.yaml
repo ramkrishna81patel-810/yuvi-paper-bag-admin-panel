@@ -1,0 +1,27 @@
+$kind: http-request
+url: http://localhost:5000/api/customer/update/6b105d9735b6a71a75e6b87c
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"customerName\": \"Anil chouhan\",\r
+
+    \    \"companyName\": \"ABC Traders\",\r
+
+    \    \"email\": \"rahul@gmail.com\",\r
+
+    \    \"mobile\": \"9876543210\",\r
+
+    \    \"address\": \"Vijay Nagar\",\r
+
+    \    \"city\": \"Indore\",\r
+
+    \    \"country\": \"India\",\r
+
+    \    \"source\": \"Manual\",\r
+
+    \    \"status\": \"Active\"\r
+
+    }"
+order: 2000

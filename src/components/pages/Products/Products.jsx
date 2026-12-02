@@ -22,15 +22,15 @@ import { toast } from "react-toastify";
 
 import "./Products.css";
 import { useDispatch } from "react-redux";
-import { addProduct } from "../../redux/feature/GetSlice";
+import { addProduct, editProduct, getProduct, getProductById } from "../../redux/feature/GetSlice";
 import ProductList from "./ProductList";
 
 const initialForm = {
-  name: "",
+  Productname: "",
   category: "",
   size: "",
   price: "",
-  isActive: true,
+  status: "Active",
 };
 
 const Products = () => {
@@ -45,7 +45,7 @@ const Products = () => {
   const [form, setForm] = useState(initialForm);
   const [image, setImage] = useState(null);
   const [preview, setPreview] = useState("");
-
+  const [editProductId, setEditProductId] = useState(null);
 
 
   // Form Change
@@ -54,10 +54,33 @@ const Products = () => {
 
     setForm((prev) => ({
       ...prev,
-      [name]: name === "isActive" ? value === "true" : value,
+      [name]: value,
     }));
   };
 
+  useEffect(() => {
+    if (editProductId) {
+      dispatch(getProductById(editProductId))
+        .unwrap()
+        .then((response) => {
+          const singleProduct = response?.data;
+          console.log(singleProduct, 'singleProductsingleProduct')
+
+          setForm({
+            Productname: singleProduct.Productname || "",
+            category: singleProduct.category || "",
+            size: singleProduct.size || "",
+            price: singleProduct.price ?? "",
+            status: singleProduct.status || "Active",
+          });
+
+          setPreview(`${process.env.REACT_APP_IMAGE_URL}${singleProduct.image}` || "");
+        })
+        .catch((error) => {
+          console.error("Failed to fetch product details:", error);
+        });
+    }
+  }, [editProductId, dispatch]);
   // Image Change
   const handleImageChange = (e) => {
     const file = e.target.files[0];
@@ -79,46 +102,79 @@ const Products = () => {
   };
 
   // Add Product
+
   const handleSubmit = async () => {
     try {
+      setSubmitting(true);
+
       const formData = new FormData();
 
       formData.append("Productname", form.Productname);
       formData.append("category", form.category);
       formData.append("size", form.size);
       formData.append("price", form.price);
-      formData.append("isActive", form.isActive);
+      formData.append("status", form.status);
 
-
-      if (image instanceof File) {
-        console.log(image, 'imageimageimage')
-        formData.append("image", image);
+      // Image binary
+      if (image) {
+        formData.append("image", image, image.name);
       }
 
+      // Debug FormData
+      console.log("Image File:", image);
+      console.log("Image Type:", image?.type);
+      console.log("Image Size:", image?.size);
 
-      // Check FormData
       for (const [key, value] of formData.entries()) {
-        console.log(key, value);
+        console.log(
+          key,
+          value instanceof File
+            ? {
+              name: value.name,
+              type: value.type,
+              size: value.size,
+            }
+            : value
+        );
       }
 
-      const response = await dispatch(addProduct(formData)).unwrap();
+      if (editProductId) {
+        const response = await dispatch(
+          editProduct({
+            productId: editProductId,
+            productData: formData,
+          })
+        ).unwrap();
 
-      toast.success(response.message || "Product added successfully");
+        toast.success(response.message || "Product updated successfully");
+      } else {
+        const response = await dispatch(addProduct(formData)).unwrap();
+
+        toast.success(response.message || "Product added successfully");
+      }
 
       handleClose();
 
+      dispatch(getProduct({ page: 1, limit: 10 }));
+
     } catch (error) {
-      toast.error(error || "Failed to add product");
+      toast.error(error || "Failed to save product");
+    } finally {
+      setSubmitting(false);
     }
   };
 
-  // Close Dialog
+
   const handleClose = () => {
     setOpen(false);
     setForm(initialForm);
     setImage(null);
     setPreview("");
   };
+
+
+
+
 
   return (
     <div className="admin-page products-page">
@@ -158,6 +214,10 @@ const Products = () => {
 
       {/* Product List */}
       <ProductList
+        open={open}
+        setOpen={setOpen}
+        setEditProductId={setEditProductId}
+        editProductId={editProductId}
 
       />
 
@@ -221,12 +281,12 @@ const Products = () => {
               select
               fullWidth
               label="Status"
-              name="isActive"
-              value={String(form.isActive)}
+              name="status"
+              value={form.status || "Active"}
               onChange={handleChange}
             >
-              <MenuItem value="true">Active</MenuItem>
-              <MenuItem value="false">Inactive</MenuItem>
+              <MenuItem value="Active">Active</MenuItem>
+              <MenuItem value="Inactive">Inactive</MenuItem>
             </TextField>
 
             {/* Product Image */}
@@ -239,7 +299,7 @@ const Products = () => {
                 accept="image/*"
                 onChange={handleImageChange}
               />
-
+              {console.log("Image Preview URL:", preview)}
               {preview && (
                 <div className="image-preview">
                   <img

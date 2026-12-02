@@ -9,12 +9,16 @@ import {
 } from "@mui/icons-material";
 import { getProduct } from "../../redux/feature/GetSlice";
 import { Pagination, Stack } from "@mui/material";
+import DeleteProductModal from "../modals/DeleteProductModal";
 
-const ProductList = () => {
+const ProductList = ({ open, setOpen, setEditProductId, editProductId }) => {
     const dispatch = useDispatch();
     const { products, loading } = useSelector((state) => state || []);
     const [page, setPage] = useState(1);
 
+    const [deleteOpen, setDeleteOpen] = useState(false);
+    const [deleteProductId, setDeleteProductId] = useState(null);
+    const [selectedProduct, setselectedProduct] = useState(null);
     const limit = 10;
 
     const [search, setSearch] = useState("");
@@ -54,10 +58,9 @@ const ProductList = () => {
                 </div>
             </div>
 
+
             <div className="admin-table-responsive">
-
                 <table className="admin-data-table">
-
                     <thead>
                         <tr>
                             <th>#</th>
@@ -72,7 +75,6 @@ const ProductList = () => {
                     </thead>
 
                     <tbody>
-
                         {loading ? (
                             <tr>
                                 <td colSpan="8" className="empty-row">
@@ -80,18 +82,22 @@ const ProductList = () => {
                                 </td>
                             </tr>
                         ) : filteredProducts.length > 0 ? (
-
                             filteredProducts.map((product, index) => (
                                 <tr key={product._id}>
-
-                                    <td>{index + 1}</td>
+                                    <td>{(page - 1) * limit + index + 1}</td>
 
                                     <td>
-                                        <img
-                                            src={product.image}
-                                            alt={product.Productname}
-                                            className="product-table-image"
-                                        />
+                                        {product.image ? (
+                                            <img
+                                                src={`${process.env.REACT_APP_IMAGE_URL}${product.image}`}
+                                                alt={product.Productname}
+                                                className="product-table-image"
+                                            />
+                                        ) : (
+                                            <div className="no-product-image">
+                                                No Image
+                                            </div>
+                                        )}
                                     </td>
 
                                     <td className="table-primary-text">
@@ -99,37 +105,45 @@ const ProductList = () => {
                                     </td>
 
                                     <td>{product.category}</td>
-
                                     <td>{product.size}</td>
-
-                                    <td>₹{product.price}</td>
+                                    <td className="product-price">
+                                        ₹{product.price}
+                                    </td>
 
                                     <td>
-                                        <span
-                                            className={`table-status ${product.isActive ? "active" : "inactive"
-                                                }`}
-                                        >
+                                        <span className={`table-status ${product.isActive ? "active" : "inactive"}`}>
                                             {product.isActive ? "Active" : "Inactive"}
                                         </span>
                                     </td>
 
                                     <td>
                                         <div className="table-actions">
-
-                                            <button className="edit-action">
+                                            <button
+                                                className="edit-action"
+                                                title="Edit Product"
+                                                onClick={() => {
+                                                    setEditProductId(product._id);
+                                                    setOpen(true);
+                                                }}
+                                            >
                                                 <Edit />
                                             </button>
 
-                                            <button className="delete-action">
+                                            <button
+                                                className="delete-action"
+                                                title="Delete Product"
+                                                onClick={() => {
+                                                    setDeleteProductId(product._id);
+                                                    setselectedProduct(product);
+                                                    setDeleteOpen(true);
+                                                }}
+                                            >
                                                 <Delete />
                                             </button>
-
                                         </div>
                                     </td>
-
                                 </tr>
                             ))
-
                         ) : (
                             <tr>
                                 <td colSpan="8" className="empty-row">
@@ -137,27 +151,39 @@ const ProductList = () => {
                                 </td>
                             </tr>
                         )}
-                        <div className="admin-pagination">
-
-                            <div className="pagination-info">
-                                Showing {productList.length} of {pagination.totalProducts} products
-                            </div>
-
-                            <Stack spacing={2}>
-                                <Pagination
-                                    count={pagination.totalPages}
-                                    page={page}
-                                    onChange={(event, value) => setPage(value)}
-                                    color="primary"
-                                    shape="rounded"
-                                />
-                            </Stack>
-
-                        </div>
                     </tbody>
                 </table>
-
             </div>
+
+            {/* Pagination */}
+            <div className="admin-pagination">
+                <div className="pagination-info">
+                    Showing {filteredProducts.length} of {pagination.totalProducts} products
+                </div>
+
+                <Stack spacing={2}>
+                    <Pagination
+                        count={pagination.totalPages}
+                        page={page}
+                        onChange={(event, value) => setPage(value)}
+                        color="primary"
+                        shape="rounded"
+                    />
+                </Stack>
+            </div>
+
+            {/* Delete Modal */}
+            <DeleteProductModal
+                open={deleteOpen}
+                setOpen={setDeleteOpen}
+                productId={deleteProductId}
+                handleClose={() => setDeleteOpen(false)}
+                onDeleteSuccess={() => {
+                    dispatch(getProduct({ page, limit }));
+                }}
+                product={selectedProduct}
+            />
+
         </div>
     );
 };
