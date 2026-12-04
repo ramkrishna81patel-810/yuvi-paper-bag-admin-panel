@@ -289,6 +289,14 @@ const Products = () => {
               <MenuItem value="Inactive">Inactive</MenuItem>
             </TextField>
 
+
+            <TextField
+              fullWidth
+              label="Product Description"
+              name="description"
+              value={form.description || ""}
+              onChange={handleChange}
+            />
             {/* Product Image */}
             <div className="product-image-upload">
 
