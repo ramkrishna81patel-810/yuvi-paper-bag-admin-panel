@@ -1,4 +1,19 @@
 $kind: http-request
-url: ""
-method: GET
+url: http://localhost:5000/api/quote/add
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"enquiryId\": \"6b1064df086f439b435b6832\",\r
+
+    \    \"unitPrice\": 12,\r
+
+    \    \"currency\": \"INR\",\r
+
+    \    \"notes\": \"Price includes standard kraft paper bag printing.\",\r
+
+    \    \"validUntil\": \"2026-12-15\"\r
+
+    }"
 order: 1000

@@ -11,6 +11,7 @@ import Settings from "../pages/Settings/Settings";
 import Login from "../auth/Login";
 import Signup from "../auth/Signup";
 import ProductList from "../pages/Products/ProductList";
+import AddQuote from "../pages/Quotes/AddQuote";
 
 const AppRoutes = () => {
     return (
@@ -38,6 +39,7 @@ const AppRoutes = () => {
                     <Route path="website-content" element={<WebsiteContent />} />
                     <Route path="settings" element={<Settings />} />
                     <Route path="productsList" element={<ProductList />} />
+                    <Route path="add-quote" element={<AddQuote />} />
 
                 </Route>
 

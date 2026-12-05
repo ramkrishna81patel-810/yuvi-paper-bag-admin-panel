@@ -83,3 +83,669 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* //add quotes css */
+
+
+.add-quote-page {
+    padding: 28px;
+    min-height: 100vh;
+    background: #f4f7fc;
+}
+
+.add-quote-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.add-quote-title {
+    font-size: 25px !important;
+    font-weight: 700 !important;
+    color: #172b4d;
+}
+
+.add-quote-subtitle {
+    font-size: 13px !important;
+    color: #7a869a;
+    margin-top: 5px !important;
+}
+
+.add-quote-card {
+    padding: 30px;
+    border: 1px solid #e8edf5;
+    border-radius: 12px !important;
+    background: #ffffff;
+}
+
+.quote-back-btn {
+    text-transform: none !important;
+    border-color: #d5deeb !important;
+    color: #344563 !important;
+    border-radius: 7px !important;
+    padding: 9px 18px !important;
+}
+
+.quote-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.quote-section-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 9px;
+    background: #edf3ff;
+    color: #1760ed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quote-section-title {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: #172b4d;
+}
+
+.quote-section-description {
+    font-size: 12px !important;
+    color: #8993a5;
+    margin-top: 3px !important;
+}
+
+.quote-divider {
+    margin: 28px 0 !important;
+    border-color: #edf0f5 !important;
+}
+
+.add-quote-card .MuiOutlinedInput-root {
+    border-radius: 7px;
+    background: #ffffff;
+}
+
+.add-quote-card .MuiInputLabel-root {
+    color: #667085;
+}
+
+.add-quote-card .MuiOutlinedInput-notchedOutline {
+    border-color: #dfe5ef;
+}
+
+.add-quote-card .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+    border-color: #1760ed;
+}
+
+.add-quote-card .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+    border-color: #1760ed;
+    border-width: 1px;
+}
+
+.quote-total-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    background: #f5f8ff;
+    border: 1px solid #e2eaff;
+    border-radius: 10px;
+    padding: 22px;
+    margin-top: 25px;
+}
+
+.quote-total-label {
+    color: #7a869a;
+    font-size: 12px !important;
+    margin-bottom: 7px !important;
+}
+
+.quote-total-value {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    color: #344563;
+}
+
+.quote-total-amount {
+    font-size: 21px !important;
+    font-weight: 700 !important;
+    color: #1760ed;
+}
+
+.add-quote-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid #edf0f5;
+}
+
+.quote-cancel-btn,
+.quote-submit-btn {
+    text-transform: none !important;
+    border-radius: 7px !important;
+    padding: 10px 22px !important;
+    font-weight: 600 !important;
+}
+
+.quote-cancel-btn {
+    color: #526179 !important;
+    border-color: #d5deeb !important;
+}
+
+.quote-submit-btn {
+    background: #1760ed !important;
+    box-shadow: none !important;
+}
+
+.quote-submit-btn:hover {
+    background: #0f4fcf !important;
+}
+
+@media (max-width: 768px) {
+    .add-quote-page {
+        padding: 16px;
+    }
+
+    .add-quote-card {
+        padding: 18px;
+    }
+
+    .add-quote-title {
+        font-size: 21px !important;
+    }
+
+    .quote-total-box {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .quote-total-box .MuiDivider-root {
+        display: none;
+    }
+
+    .add-quote-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .add-quote-footer button {
+        width: 100%;
+    }
+}
+
+
+
+/* Quote List Header */
+.quote-toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.add-quote-btn {
+    background: #1760ed !important;
+    color: #fff !important;
+    border-radius: 7px !important;
+    padding: 9px 17px !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+    white-space: nowrap;
+    box-shadow: none !important;
+}
+
+.add-quote-btn:hover {
+    background: #0f4fcf !important;
+}
+
+/* Add Quote Page */
+.add-quote-page {
+    padding: 28px;
+    min-height: 100vh;
+    background: #f4f7fc;
+}
+
+.add-quote-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.add-quote-title {
+    font-size: 25px !important;
+    font-weight: 700 !important;
+    color: #172b4d;
+}
+
+.add-quote-subtitle {
+    font-size: 13px !important;
+    color: #7a869a;
+    margin-top: 5px !important;
+}
+
+.add-quote-card {
+    padding: 30px;
+    border: 1px solid #e8edf5;
+    border-radius: 12px !important;
+    background: #fff;
+}
+
+.quote-back-btn {
+    border-color: #d5deeb !important;
+    color: #344563 !important;
+    border-radius: 7px !important;
+    text-transform: none !important;
+}
+
+.quote-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.quote-section-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 9px;
+    background: #edf3ff;
+    color: #1760ed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quote-section-title {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: #172b4d;
+}
+
+.quote-section-description {
+    font-size: 12px !important;
+    color: #8993a5;
+    margin-top: 3px !important;
+}
+
+.quote-divider {
+    margin: 28px 0 !important;
+    border-color: #edf0f5 !important;
+}
+
+.add-quote-card .MuiOutlinedInput-root {
+    border-radius: 7px;
+    background: #fff;
+}
+
+.add-quote-card .MuiOutlinedInput-notchedOutline {
+    border-color: #dfe5ef;
+}
+
+.add-quote-card .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+    border-color: #1760ed;
+}
+
+.add-quote-card .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+    border-color: #1760ed;
+}
+
+.quote-total-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    background: #f5f8ff;
+    border: 1px solid #e2eaff;
+    border-radius: 10px;
+    padding: 22px;
+    margin-top: 25px;
+}
+
+.quote-total-label {
+    color: #7a869a;
+    font-size: 12px !important;
+    margin-bottom: 7px !important;
+}
+
+.quote-total-value {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    color: #344563;
+}
+
+.quote-total-amount {
+    font-size: 21px !important;
+    font-weight: 700 !important;
+    color: #1760ed;
+}
+
+.add-quote-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid #edf0f5;
+}
+
+.quote-cancel-btn,
+.quote-submit-btn {
+    border-radius: 7px !important;
+    padding: 10px 22px !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+}
+
+.quote-cancel-btn {
+    color: #526179 !important;
+    border-color: #d5deeb !important;
+}
+
+.quote-submit-btn {
+    background: #1760ed !important;
+    box-shadow: none !important;
+}
+
+.quote-submit-btn:hover {
+    background: #0f4fcf !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .add-quote-page {
+        padding: 16px;
+    }
+
+    .add-quote-card {
+        padding: 18px;
+    }
+
+    .quote-toolbar-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .quote-toolbar-actions .admin-search {
+        flex: 1;
+        min-width: 150px;
+    }
+
+    .quote-total-box {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .quote-total-box .MuiDivider-root {
+        display: none;
+    }
+
+    .add-quote-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .add-quote-footer button {
+        width: 100%;
+    }
+}
+
+/* Quote List Toolbar */
+.quote-toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.add-quote-btn {
+    background: #1760ed !important;
+    color: #fff !important;
+    border-radius: 7px !important;
+    padding: 9px 17px !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+    white-space: nowrap;
+    box-shadow: none !important;
+}
+
+.add-quote-btn:hover {
+    background: #0f4fcf !important;
+}
+
+.quote-action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.quote-action-buttons .MuiButton-root {
+    font-size: 12px;
+    text-transform: none;
+    white-space: nowrap;
+    border-radius: 6px;
+}
+
+.create-quote-action {
+    background: #1760ed !important;
+}
+
+.quote-dialog-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quote-loading {
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Add Quote Page */
+.add-quote-page {
+    padding: 28px;
+    min-height: 100vh;
+    background: #f4f7fc;
+}
+
+.add-quote-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.add-quote-title {
+    font-size: 25px !important;
+    font-weight: 700 !important;
+    color: #172b4d;
+}
+
+.add-quote-subtitle {
+    font-size: 13px !important;
+    color: #7a869a;
+    margin-top: 5px !important;
+}
+
+.add-quote-card {
+    padding: 30px;
+    border: 1px solid #e8edf5;
+    border-radius: 12px !important;
+    background: #fff;
+}
+
+.quote-back-btn {
+    border-color: #d5deeb !important;
+    color: #344563 !important;
+    border-radius: 7px !important;
+    text-transform: none !important;
+}
+
+.quote-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.quote-section-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 9px;
+    background: #edf3ff;
+    color: #1760ed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.quote-section-title {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: #172b4d;
+}
+
+.quote-section-description {
+    font-size: 12px !important;
+    color: #8993a5;
+    margin-top: 3px !important;
+}
+
+.quote-divider {
+    margin: 28px 0 !important;
+    border-color: #edf0f5 !important;
+}
+
+.add-quote-card .MuiOutlinedInput-root {
+    border-radius: 7px;
+    background: #fff;
+}
+
+.add-quote-card .MuiOutlinedInput-notchedOutline {
+    border-color: #dfe5ef;
+}
+
+.add-quote-card .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+    border-color: #1760ed;
+}
+
+.add-quote-card .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+    border-color: #1760ed;
+}
+
+.quote-total-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    background: #f5f8ff;
+    border: 1px solid #e2eaff;
+    border-radius: 10px;
+    padding: 22px;
+    margin-top: 25px;
+}
+
+.quote-total-label {
+    color: #7a869a;
+    font-size: 12px !important;
+    margin-bottom: 7px !important;
+}
+
+.quote-total-value {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    color: #344563;
+}
+
+.quote-total-amount {
+    font-size: 21px !important;
+    font-weight: 700 !important;
+    color: #1760ed;
+}
+
+.add-quote-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid #edf0f5;
+}
+
+.quote-cancel-btn,
+.quote-submit-btn {
+    border-radius: 7px !important;
+    padding: 10px 22px !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+}
+
+.quote-cancel-btn {
+    color: #526179 !important;
+    border-color: #d5deeb !important;
+}
+
+.quote-submit-btn {
+    background: #1760ed !important;
+    box-shadow: none !important;
+}
+
+.quote-submit-btn:hover {
+    background: #0f4fcf !important;
+}
+
+@media (max-width: 768px) {
+    .add-quote-page {
+        padding: 16px;
+    }
+
+    .add-quote-card {
+        padding: 18px;
+    }
+
+    .quote-toolbar-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .quote-toolbar-actions .admin-search {
+        flex: 1;
+        min-width: 150px;
+    }
+
+    .quote-total-box {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .quote-total-box .MuiDivider-root {
+        display: none;
+    }
+
+    .add-quote-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .add-quote-footer button {
+        width: 100%;
+    }
+}
