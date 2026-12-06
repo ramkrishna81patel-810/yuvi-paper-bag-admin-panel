@@ -1,18 +1,37 @@
-import { addProduct, getProduct, getProductById, loginUser, signupUser } from "./GetSlice";
 
-const { createSlice } = require("@reduxjs/toolkit");
+import { createSlice } from "@reduxjs/toolkit";
+
+import {
+    loginUser,
+    signupUser,
+    addProduct,
+    getProduct,
+    getProductById
+} from "./GetSlice";
+
+import { getAllQuotes, getQueueRequests } from "../services/QueutRequetService";
 
 const initialState = {
+    // Auth
     user: null,
     token: null,
     isAuthenticated: false,
+
+    // Loading and Error
     loading: false,
     error: null,
+
+    // Products
+    products: [],
     singleProduct: null,
+
+    // Quote Requests
+    queueRequests: [],
+    quotes: [],
 };
 
 const authSlice = createSlice({
-    name: "auth",
+    name: "app",
     initialState,
 
     reducers: {
@@ -29,74 +48,88 @@ const authSlice = createSlice({
     },
 
     extraReducers: (builder) => {
+
         builder
-            // Login Pending
+
+            // LOGIN
             .addCase(loginUser.pending, (state) => {
                 state.loading = true;
                 state.error = null;
             })
-
-            // Login Success
             .addCase(loginUser.fulfilled, (state, action) => {
                 state.loading = false;
                 state.user = action.payload.user;
                 state.token = action.payload.token;
                 state.isAuthenticated = true;
             })
-
-            // Login Failed
             .addCase(loginUser.rejected, (state, action) => {
                 state.loading = false;
                 state.error = action.payload;
             })
 
-            // Signup Pending
+            // SIGNUP
             .addCase(signupUser.pending, (state) => {
                 state.loading = true;
                 state.error = null;
             })
-
-            // Signup Success
-            .addCase(signupUser.fulfilled, (state, action) => {
+            .addCase(signupUser.fulfilled, (state) => {
                 state.loading = false;
             })
-
-            // Signup Failed
             .addCase(signupUser.rejected, (state, action) => {
                 state.loading = false;
                 state.error = action.payload;
             })
 
-
-            //Product
+            // ADD PRODUCT
             .addCase(addProduct.pending, (state) => {
                 state.loading = true;
                 state.error = null;
             })
-
-            // Signup Success
-            .addCase(addProduct.fulfilled, (state, action) => {
+            .addCase(addProduct.fulfilled, (state) => {
                 state.loading = false;
             })
-
-            // Signup Failed
             .addCase(addProduct.rejected, (state, action) => {
                 state.loading = false;
                 state.error = action.payload;
             })
 
-            .addCase(getProduct.fulfilled, (state, action) => {
-                console.log(action.payload, 'action.payload');
-                state.loading = false;
-                state.products = action.payload;
+            // GET ALL PRODUCTS
+            .addCase(getProduct.pending, (state) => {
+                state.loading = true;
             })
-            .addCase(getProductById.fulfilled, (state, action) => {
+            .addCase(getProduct.fulfilled, (state, action) => {
                 state.loading = false;
+                state.products = action.payload.data;
+            })
+            .addCase(getProduct.rejected, (state, action) => {
+                state.loading = false;
+                state.error = action.payload;
+            })
+
+            // GET PRODUCT BY ID
+            .addCase(getProductById.fulfilled, (state, action) => {
                 state.singleProduct = action.payload;
             })
+
+            // GET ALL QUOTE REQUESTS
+            .addCase(getQueueRequests.pending, (state) => {
+                state.loading = true;
+            })
+            .addCase(getQueueRequests.fulfilled, (state, action) => {
+                state.loading = false;
+                state.queueRequests = action.payload.data;
+            })
+            .addCase(getQueueRequests.rejected, (state, action) => {
+                state.loading = false;
+                state.error = action.payload;
+            })
+            .addCase(getAllQuotes.fulfilled, (state, action) => {
+                state.loading = false;
+                state.quotes = action.payload.data;
+            })
+
     },
 });
-
 
 export const { logout, clearError } = authSlice.actions;
 

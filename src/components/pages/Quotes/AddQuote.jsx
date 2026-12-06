@@ -23,15 +23,21 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "react-toastify";
 
 import "./Quotes.css";
+import { addQuote, getQueueRequests } from "../../redux/services/QueutRequetService";
+import { useDispatch, useSelector } from "react-redux";
 
 const AddQuote = () => {
+    const dispatch = useDispatch();
+    const { queueRequests } = useSelector((state) => state.adminData);
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
 
     const requestId = searchParams.get("requestId");
-
     const [requests, setRequests] = useState([]);
-    const [selectedRequest, setSelectedRequest] = useState(null);
+
+    const [selectedRequestId, setSelectedRequestId] = useState(
+        requestId || ""
+    );
 
     const [formData, setFormData] = useState({
         quoteRequestId: requestId || "",
@@ -44,51 +50,16 @@ const AddQuote = () => {
     const [loading, setLoading] = useState(false);
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState("");
-
-    // GET QUOTE REQUEST LIST
-    const getQuoteRequests = async () => {
-        try {
-            setLoading(true);
-            setError("");
-
-            // const response = await API.get("/quote-request/getall");
-
-            // const result =
-            //     response.data?.data ||
-            //     response.data?.requests ||
-            //     [];
-
-            // const requestList = Array.isArray(result) ? result : [];
-
-            // setRequests(requestList);
-
-            // if (requestId) {
-            //     const foundRequest = requestList.find(
-            //         (item) => item._id === requestId
-            //     );
-
-            //     if (foundRequest) {
-            //         setSelectedRequest(foundRequest);
-            //     } else {
-            //         setError("Selected quote request was not found.");
-            //     }
-            // }
-        } catch (err) {
-            console.error("Get quote request error:", err);
-            setError(
-                err.response?.data?.message ||
-                "Unable to load quote requests."
-            );
-        } finally {
-            setLoading(false);
-        }
-    };
-
+    const today = new Date().toISOString().split("T")[0];
     useEffect(() => {
-        getQuoteRequests();
+        dispatch(getQueueRequests());
     }, [requestId]);
 
-    // SELECT REQUEST
+
+    const selectedRequest = queueRequests.find(
+        (item) => item._id === selectedRequestId
+    );
+
     const handleRequestSelect = (e) => {
         const id = e.target.value;
 
@@ -101,7 +72,7 @@ const AddQuote = () => {
             (item) => item._id === id
         );
 
-        setSelectedRequest(foundRequest || null);
+        // setSelectedRequest(foundRequest || null);
         setFormData((prev) => ({
             ...prev,
             quoteRequestId: id,
@@ -137,25 +108,6 @@ const AddQuote = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        if (!selectedRequest?._id) {
-            toast.error("Please select a quote request.");
-            return;
-        }
-
-        if (selectedRequest.status !== "Under Review") {
-            toast.error("Only accepted requests can be quoted.");
-            return;
-        }
-
-        if (
-            formData.unitPrice === "" ||
-            !Number.isFinite(Number(formData.unitPrice)) ||
-            Number(formData.unitPrice) < 0
-        ) {
-            toast.error("Please enter a valid unit price.");
-            return;
-        }
-
         try {
             setSubmitting(true);
 
@@ -167,29 +119,32 @@ const AddQuote = () => {
                 validUntil: formData.validUntil || null
             };
 
-            // const response = await API.post("/quote/add", quoteData);
+            const response = await dispatch(addQuote(quoteData)).unwrap();
 
-            // if (response.data?.success) {
-            //     toast.success(
-            //         response.data.message || "Quotation created successfully."
-            //     );
+            if (response?.success) {
+                toast.success(
+                    response.message || "Quotation created successfully."
+                );
 
-            //     navigate("/admin/quotes");
-            // } else {
-            //     toast.error(response.data?.message || "Unable to create quote.");
-            // }
+                navigate("/admin/quotes");
+            } else {
+                toast.error(response?.message || "Unable to create quote.");
+            }
+
         } catch (err) {
             console.error("Create quote error:", err);
 
             toast.error(
-                err.response?.data?.message || "Something went wrong."
+                err?.message ||
+                err?.response?.data?.message ||
+                "Something went wrong."
             );
+
         } finally {
             setSubmitting(false);
         }
     };
 
-    const today = new Date().toISOString().split("T")[0];
 
     return (
         <Box className="add-quote-page">
@@ -260,7 +215,7 @@ const AddQuote = () => {
                                     onChange={handleRequestSelect}
                                     required
                                 >
-                                    {requests
+                                    {queueRequests
                                         .filter((request) =>
                                             ["New", "Under Review"].includes(request.status)
                                         )
@@ -271,7 +226,6 @@ const AddQuote = () => {
                                             >
                                                 {request.customerId?.customerName || "Customer"} -{" "}
                                                 {request.quoteType} -{" "}
-                                                {request._id}
                                             </MenuItem>
                                         ))}
                                 </TextField>

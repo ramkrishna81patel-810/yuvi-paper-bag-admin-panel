@@ -18,6 +18,7 @@ const menuItems = [
   { title: "Products", path: "/admin/products", icon: <Inventory2 /> },
   { title: "Customers", path: "/admin/customers", icon: <PeopleAlt /> },
   { title: "Quote Requests", path: "/admin/quotes", icon: <Description /> },
+  { title: "Quote List", path: "/admin/quotelist", icon: <Description /> },
   { title: "Contact Inquiries", path: "/admin/inquiries", icon: <Chat /> },
   { title: "Website Content", path: "/admin/website-content", icon: <Web /> },
   { title: "Settings", path: "/admin/settings", icon: <Settings /> },

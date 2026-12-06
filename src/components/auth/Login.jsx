@@ -51,9 +51,9 @@ const Login = () => {
         e.preventDefault();
         try {
             const result = await dispatch(loginUser(formData));
-            console.log(result,'resultresultresult')
 
             if (result.payload.status === 200) {
+                localStorage.setItem("token", result.payload.token);
                 showToast(result);
                 navigate("/admin/dashboard");
             }

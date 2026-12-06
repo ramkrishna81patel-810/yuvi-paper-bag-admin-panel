@@ -41,6 +41,7 @@ const Signup = () => {
     number: "",
     password: "",
     confirmPassword: "",
+    role: "admin",
   });
 
   const [error, setError] = useState("");

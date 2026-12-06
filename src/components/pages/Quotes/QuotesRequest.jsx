@@ -21,9 +21,13 @@ import {
 
 import { useNavigate } from "react-router-dom";
 import "./Quotes.css";
+import { getQueueRequests, updateRequestQuote } from "../../redux/services/QueutRequetService";
+import { useDispatch, useSelector } from "react-redux";
 
-const Quotes = () => {
+const QuotesRequest = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const { queueRequests } = useSelector((state) => state.adminData);
 
   const [quotes, setQuotes] = useState([]);
   const [search, setSearch] = useState("");
@@ -31,26 +35,9 @@ const Quotes = () => {
   const [loading, setLoading] = useState(false);
   const [actionLoading, setActionLoading] = useState("");
 
-  // GET ALL QUOTE REQUESTS
-  const getQuotes = async () => {
-    try {
-      setLoading(true);
-
-      // const response = await API.get("/quote-request/getall");
-
-      // const result = response.data?.data || response.data?.requests || [];
-
-      // setQuotes(Array.isArray(result) ? result : []);
-    } catch (error) {
-      console.error("Get quote requests error:", error);
-      setQuotes([]);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   useEffect(() => {
-    getQuotes();
+    dispatch(getQueueRequests());
   }, []);
 
   // ACCEPT / REJECT REQUEST
@@ -58,11 +45,9 @@ const Quotes = () => {
     try {
       setActionLoading(id);
 
-      // await API.put(`/quote-request/update/${id}`, {
-      //   status
-      // });
 
-      await getQuotes();
+
+      dispatch(updateRequestQuote({ id, status }));;
 
       if (selectedQuote?._id === id) {
         setSelectedQuote((prev) => ({
@@ -78,7 +63,7 @@ const Quotes = () => {
     }
   };
 
-  const filteredQuotes = quotes.filter((q) => {
+  const filteredQuotes = queueRequests.filter((q) => {
     const customer = q.customerId || {};
 
     const searchText = [
@@ -137,22 +122,22 @@ const Quotes = () => {
       {/* SUMMARY */}
       <div className="quote-summary-grid">
         <div>
-          <h2>{quotes.length}</h2>
+          <h2>{queueRequests.length}</h2>
           <p>Total Requests</p>
         </div>
 
         <div>
-          <h2>{quotes.filter(q => q.status === "New").length}</h2>
+          <h2>{queueRequests.filter(q => q.status === "New").length}</h2>
           <p>New Requests</p>
         </div>
 
         <div>
-          <h2>{quotes.filter(q => q.status === "Under Review").length}</h2>
+          <h2>{queueRequests.filter(q => q.status === "Under Review").length}</h2>
           <p>Under Review</p>
         </div>
 
         <div>
-          <h2>{quotes.filter(q => q.status === "Quotation Created").length}</h2>
+          <h2>{queueRequests.filter(q => q.status === "Quotation Created").length}</h2>
           <p>Quotation Created</p>
         </div>
       </div>
@@ -267,7 +252,7 @@ const Quotes = () => {
                               variant="contained"
                               className="create-quote-action"
                               onClick={() =>
-                                navigate(`/admin/quotes/add?requestId=${q._id}`)
+                                navigate(`/admin/add-quote?requestId=${q._id}`)
                               }
                             >
                               Create Quote
@@ -362,4 +347,4 @@ const Quotes = () => {
   );
 };
 
-export default Quotes;
+export default QuotesRequest;

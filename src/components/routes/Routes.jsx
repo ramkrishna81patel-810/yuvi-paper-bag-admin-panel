@@ -3,7 +3,7 @@ import { Routes, Route, Navigate, BrowserRouter } from "react-router-dom";
 import AdminLayout from "../layouts/AdminLayout";
 import Dashboard from "../pages/Dashboard/Dashboard";
 import Products from "../pages/Products/Products";
-import Quotes from "../pages/Quotes/Quotes";
+// import Quotes from "../pages/Quotes/Quotes";
 import Inquiries from "../pages/Inquiries/Inquiries";
 import Customers from "../pages/Customers/Customers";
 import WebsiteContent from "../pages/WebsiteContent/WebsiteContent";
@@ -12,6 +12,8 @@ import Login from "../auth/Login";
 import Signup from "../auth/Signup";
 import ProductList from "../pages/Products/ProductList";
 import AddQuote from "../pages/Quotes/AddQuote";
+import QuotesRequest from "../pages/Quotes/QuotesRequest";
+import QuotesList from "../pages/Quotes/QuoteList";
 
 const AppRoutes = () => {
     return (
@@ -33,7 +35,8 @@ const AppRoutes = () => {
                     <Route path="dashboard" element={<Dashboard />} />
                     <Route path="products" element={<Products />} />
                     <Route path="products/:id" element={<Products />} />
-                    <Route path="quotes" element={<Quotes />} />
+                    <Route path="quotes" element={<QuotesRequest />} />
+                    <Route path="quotelist" element={<QuotesList />} />
                     <Route path="inquiries" element={<Inquiries />} />
                     <Route path="customers" element={<Customers />} />
                     <Route path="website-content" element={<WebsiteContent />} />
