@@ -9,7 +9,7 @@ import {
     getProductById
 } from "./GetSlice";
 
-import { getAllQuotes, getQueueRequests } from "../services/QueutRequetService";
+import { getAllQuotes, getQueueRequests, sendQuote } from "../services/QueutRequetService";
 
 const initialState = {
     // Auth
@@ -28,6 +28,9 @@ const initialState = {
     // Quote Requests
     queueRequests: [],
     quotes: [],
+    sendQuoteLoading: false,
+    sendQuoteSuccess: false,
+    sendQuoteError: null,
 };
 
 const authSlice = createSlice({
@@ -126,6 +129,26 @@ const authSlice = createSlice({
             .addCase(getAllQuotes.fulfilled, (state, action) => {
                 state.loading = false;
                 state.quotes = action.payload.data;
+            })
+
+            //send quotation for email 
+            .addCase(sendQuote.pending, (state) => {
+                state.sendQuoteLoading = true;
+                state.sendQuoteSuccess = false;
+                state.sendQuoteError = null;
+            })
+
+            .addCase(sendQuote.fulfilled, (state, action) => {
+                state.sendQuoteLoading = false;
+                state.sendQuoteSuccess = true;
+                state.sendQuoteError = null;
+            })
+
+            .addCase(sendQuote.rejected, (state, action) => {
+                state.sendQuoteLoading = false;
+                state.sendQuoteSuccess = false;
+                state.sendQuoteError =
+                    action.payload?.message || "Failed to send quotation";
             })
 
     },

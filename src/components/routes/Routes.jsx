@@ -44,10 +44,12 @@ const AppRoutes = () => {
                     <Route path="productsList" element={<ProductList />} />
                     <Route path="add-quote" element={<AddQuote />} />
 
+
                 </Route>
 
                 {/* 404 Route */}
                 <Route path="*" element={<h2>Page Not Found</h2>} />
+
 
             </Routes>
         </BrowserRouter>

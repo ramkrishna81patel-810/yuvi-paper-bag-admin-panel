@@ -1110,3 +1110,52 @@
         flex-direction: column;
     }
 }
+
+
+.quote-dialog-title {
+    padding: 20px 24px !important;
+}
+
+.quote-details-content {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 5px 0;
+}
+
+.quote-details-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.quote-details-section p {
+    font-size: 13px;
+    color: #53627a;
+}
+
+.quote-details-heading {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: #1760ed;
+    margin-bottom: 3px !important;
+}
+
+.quote-details-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f4f7fc;
+    padding: 13px;
+    border-radius: 8px;
+}
+
+.send-quote-summary {
+    margin-top: 18px;
+    padding: 15px;
+    background: #f4f7fc;
+    border: 1px solid #e5eaf2;
+    border-radius: 9px;
+}
+
+

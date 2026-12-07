@@ -19,7 +19,12 @@ import {
     InputAdornment,
     MenuItem,
     IconButton,
-    Tooltip
+    Tooltip,
+    Dialog,
+    DialogTitle,
+    DialogContent,
+    DialogActions,
+    Divider
 } from "@mui/material";
 
 import {
@@ -32,12 +37,14 @@ import {
     CheckCircle,
     PendingActions
 } from "@mui/icons-material";
+import Close from "@mui/icons-material/Close";
+import Email from "@mui/icons-material/Email";
 
 import { useDispatch, useSelector } from "react-redux";
-// import { getAllQuotes } from "../../../redux/services/QuoteService";
 
 import "./Quotes.css";
-import { getAllQuotes } from "../../redux/services/QueutRequetService";
+import { getAllQuotes, sendQuote } from "../../redux/services/QueutRequetService";
+import { toast } from "react-toastify";
 
 const QuotesList = () => {
     const dispatch = useDispatch();
@@ -45,13 +52,21 @@ const QuotesList = () => {
     const {
         quotes = [],
         quotesLoading,
-        quotesError
+        quotesError,
+        sendQuoteLoading,
+        sendQuoteSuccess,
+        sendQuoteError
     } = useSelector((state) => state.adminData);
 
     const [page, setPage] = useState(0);
     const [rowsPerPage, setRowsPerPage] = useState(10);
     const [search, setSearch] = useState("");
     const [statusFilter, setStatusFilter] = useState("All");
+    const [selectedQuote, setSelectedQuote] = useState(null);
+    const [viewOpen, setViewOpen] = useState(false);
+    const [sendConfirmOpen, setSendConfirmOpen] = useState(false);
+    const [sending, setSending] = useState(false);
+    const [quoteToSend, setQuoteToSend] = useState(null);
 
     useEffect(() => {
         dispatch(getAllQuotes());
@@ -207,14 +222,23 @@ const QuotesList = () => {
         setPage(0);
     };
 
+    // const handleViewQuote = (quote) => {
+    //     console.log("View Quote:", quote);
+    //     // Next step: Navigate to Quote Details page
+    // };
+
     const handleViewQuote = (quote) => {
-        console.log("View Quote:", quote);
-        // Next step: Navigate to Quote Details page
+        setSelectedQuote(quote);
+        setViewOpen(true);
     };
 
+    const handleCloseView = () => {
+        setViewOpen(false);
+        setSelectedQuote(null);
+    };
     const handleSendQuote = (quote) => {
-        console.log("Send Quote:", quote);
-        // Next step: Integrate Send Quote API and email notification
+        setQuoteToSend(quote);
+        setSendConfirmOpen(true);
     };
 
     const paginatedQuotes = filteredQuotes.slice(
@@ -222,6 +246,39 @@ const QuotesList = () => {
         page * rowsPerPage + rowsPerPage
     );
 
+    const confirmSendQuote = async () => {
+        if (!quoteToSend?._id) return;
+
+        try {
+            setSending(true);
+         
+            const response = await dispatch(
+                sendQuote(quoteToSend._id)
+            ).unwrap();
+
+            if (response?.success) {
+                toast.success(
+                    response.message || "Quotation sent successfully!"
+                );
+
+                setSendConfirmOpen(false);
+                setQuoteToSend(null);
+
+                await dispatch(getAllQuotes());
+            } else {
+                toast.error(response?.message || "Unable to send quotation.");
+            }
+
+        } catch (error) {
+            toast.error(
+                error?.message ||
+                error?.data?.message ||
+                "Failed to send quotation."
+            );
+        } finally {
+            setSending(false);
+        }
+    };
     return (
         <Box className="quotes-page">
 
@@ -543,6 +600,195 @@ const QuotesList = () => {
                 />
 
             </Paper>
+
+            {/* View Quote Dialog */}
+            <Dialog
+                open={viewOpen}
+                onClose={handleCloseView}
+                fullWidth
+                maxWidth="sm"
+            >
+                <DialogTitle className="quote-dialog-title">
+                    <Box display="flex" justifyContent="space-between" alignItems="center">
+                        <Box>
+                            <Typography fontWeight={700} fontSize={19}>
+                                Quotation Details
+                            </Typography>
+                            <Typography fontSize={12} color="text.secondary">
+                                Quote ID: #{selectedQuote?._id?.slice(-6).toUpperCase()}
+                            </Typography>
+                        </Box>
+
+                        <IconButton onClick={handleCloseView}>
+                            <Close />
+                        </IconButton>
+                    </Box>
+                </DialogTitle>
+
+                <Divider />
+
+                <DialogContent>
+                    {selectedQuote && (
+                        <Box className="quote-details-content">
+
+                            <Box className="quote-details-section">
+                                <Typography className="quote-details-heading">
+                                    Customer Information
+                                </Typography>
+
+                                <Typography>
+                                    <strong>Name:</strong> {getCustomerName(selectedQuote)}
+                                </Typography>
+
+                                <Typography>
+                                    <strong>Email:</strong> {getCustomerEmail(selectedQuote)}
+                                </Typography>
+                            </Box>
+
+                            <Divider />
+
+                            <Box className="quote-details-section">
+                                <Typography className="quote-details-heading">
+                                    Product Information
+                                </Typography>
+
+                                <Typography>
+                                    <strong>Product:</strong> {getProductName(selectedQuote)}
+                                </Typography>
+
+                                <Typography>
+                                    <strong>Quantity:</strong> {selectedQuote.quantity}
+                                </Typography>
+                            </Box>
+
+                            <Divider />
+
+                            <Box className="quote-details-section">
+                                <Typography className="quote-details-heading">
+                                    Pricing Details
+                                </Typography>
+
+                                <Typography>
+                                    <strong>Unit Price:</strong>{" "}
+                                    {formatAmount(selectedQuote.unitPrice, selectedQuote.currency)}
+                                </Typography>
+
+                                <Typography>
+                                    <strong>Total Amount:</strong>{" "}
+                                    {formatAmount(selectedQuote.totalAmount, selectedQuote.currency)}
+                                </Typography>
+
+                                <Typography>
+                                    <strong>Valid Until:</strong>{" "}
+                                    {formatDate(selectedQuote.validUntil)}
+                                </Typography>
+                            </Box>
+
+                            <Divider />
+
+                            <Box className="quote-details-section">
+                                <Typography className="quote-details-heading">
+                                    Additional Notes
+                                </Typography>
+
+                                <Typography>
+                                    {selectedQuote.notes || "No additional notes"}
+                                </Typography>
+                            </Box>
+
+                            <Box className="quote-details-status">
+                                <Typography fontWeight={600}>
+                                    Quote Status
+                                </Typography>
+
+                                <Chip
+                                    label={selectedQuote.status}
+                                    className={`quote-status ${getStatusClass(selectedQuote.status)}`}
+                                />
+                            </Box>
+
+                        </Box>
+                    )}
+                </DialogContent>
+
+                <DialogActions sx={{ p: 2 }}>
+                    <Button onClick={handleCloseView} variant="outlined">
+                        Close
+                    </Button>
+                </DialogActions>
+            </Dialog>
+
+
+
+            {/* Send Quote Confirmation Dialog */}
+            <Dialog
+                open={sendConfirmOpen}
+                onClose={() => {
+                    if (!sending) {
+                        setSendConfirmOpen(false);
+                        setQuoteToSend(null);
+                    }
+                }}
+                fullWidth
+                maxWidth="xs"
+            >
+                <DialogTitle>
+                    <Box display="flex" alignItems="center" gap={1}>
+                        <Email color="primary" />
+                        <Typography fontWeight={700}>
+                            Send Quotation
+                        </Typography>
+                    </Box>
+                </DialogTitle>
+
+                <DialogContent>
+                    <Typography fontSize={14} color="text.secondary">
+                        Are you sure you want to send this quotation to the customer?
+                    </Typography>
+
+                    {quoteToSend && (
+                        <Box className="send-quote-summary">
+                            <Typography fontWeight={600}>
+                                {getCustomerName(quoteToSend)}
+                            </Typography>
+
+                            <Typography fontSize={13} color="text.secondary">
+                                {getCustomerEmail(quoteToSend)}
+                            </Typography>
+
+                            <Typography mt={1} fontWeight={700}>
+                                {formatAmount(
+                                    quoteToSend.totalAmount,
+                                    quoteToSend.currency
+                                )}
+                            </Typography>
+                        </Box>
+                    )}
+                </DialogContent>
+
+                <DialogActions sx={{ p: 2 }}>
+                    <Button
+                        variant="outlined"
+                        onClick={() => {
+                            setSendConfirmOpen(false);
+                            setQuoteToSend(null);
+                        }}
+                        disabled={sending}
+                    >
+                        Cancel
+                    </Button>
+
+                    <Button
+                        variant="contained"
+                        onClick={confirmSendQuote}
+                        disabled={sending}
+                        startIcon={!sending ? <Send /> : null}
+                    >
+                        {sending ? "Sending..." : "Confirm & Send"}
+                    </Button>
+                </DialogActions>
+            </Dialog>
+
 
         </Box>
     );
