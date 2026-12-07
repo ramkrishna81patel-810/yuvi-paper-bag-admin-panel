@@ -45,6 +45,8 @@ import { useDispatch, useSelector } from "react-redux";
 import "./Quotes.css";
 import { getAllQuotes, sendQuote } from "../../redux/services/QueutRequetService";
 import { toast } from "react-toastify";
+import { createOrder } from "../../redux/services/OrderService";
+import { useNavigate } from "react-router-dom";
 
 const QuotesList = () => {
     const dispatch = useDispatch();
@@ -57,6 +59,7 @@ const QuotesList = () => {
         sendQuoteSuccess,
         sendQuoteError
     } = useSelector((state) => state.adminData);
+    const navigate = useNavigate();
 
     const [page, setPage] = useState(0);
     const [rowsPerPage, setRowsPerPage] = useState(10);
@@ -251,7 +254,7 @@ const QuotesList = () => {
 
         try {
             setSending(true);
-         
+
             const response = await dispatch(
                 sendQuote(quoteToSend._id)
             ).unwrap();
@@ -277,6 +280,26 @@ const QuotesList = () => {
             );
         } finally {
             setSending(false);
+        }
+    };
+
+
+    const handleCreateOrder = async (quote) => {
+        try {
+            const response = await dispatch(
+                createOrder(quote._id)
+            ).unwrap();
+
+            toast.success(
+                response.message || "Order created successfully"
+            );
+
+            navigate("/admin/orders");
+
+        } catch (error) {
+            toast.error(
+                error?.message || "Unable to create order"
+            );
         }
     };
     return (
@@ -559,6 +582,17 @@ const QuotesList = () => {
                                                             <Send />
                                                         </IconButton>
                                                     </Tooltip>
+                                                )}
+
+                                                {quote.status === "Accepted" && (
+                                                    <Button
+                                                        variant="contained"
+                                                        color="success"
+                                                        size="small"
+                                                        onClick={() => handleCreateOrder(quote)}
+                                                    >
+                                                        Create Order
+                                                    </Button>
                                                 )}
 
                                             </Box>

@@ -14,6 +14,7 @@ import ProductList from "../pages/Products/ProductList";
 import AddQuote from "../pages/Quotes/AddQuote";
 import QuotesRequest from "../pages/Quotes/QuotesRequest";
 import QuotesList from "../pages/Quotes/QuoteList";
+import Orders from "../pages/Orders/Orders";
 
 const AppRoutes = () => {
     return (
@@ -43,6 +44,7 @@ const AppRoutes = () => {
                     <Route path="settings" element={<Settings />} />
                     <Route path="productsList" element={<ProductList />} />
                     <Route path="add-quote" element={<AddQuote />} />
+                    <Route path="orders" element={<Orders />} />
 
 
                 </Route>
